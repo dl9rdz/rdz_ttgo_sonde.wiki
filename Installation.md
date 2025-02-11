@@ -13,7 +13,7 @@ See [[Supported displays]] for more a more detailed discussion of all supported 
 ## Flashing the firmware
 
 There is more than one way how to get the firmware on the board. Any one these alternatives will work:
-* [[Binary installation]]: Use a more or less nice Windows GUI, or a command line tool (also on MacOS/Linux) to flash a firmware image that you can find on http://rdzsonde.mooo.com. With Chrome browser, installation directly via web browser.
+* [[Binary installation]]: Use a more or less nice Windows GUI, or a command line tool (also on MacOS/Linux) to flash a firmware image that you can find on https://rdzsonde.mooo.com. With Chrome browser, installation directly via web browser.
 * ([[Arduino IDE installation]]: Use the Arudino IDE to compile the software yourself and then upload it -- not supported in newer dev2 versions)
 * [[PlatformIO installation]]: Use PlatformIO to compile the software yourself and then upload it (description is for the pio core - the simple command line version, you can also use some IDE frontend for platformIO (no documentation from me)
 * [[ttgoconfig script]]: This is a Python script that directly can download and flash the firmware. Simple command line tool, needs Python.
