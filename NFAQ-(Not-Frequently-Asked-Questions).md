@@ -43,3 +43,11 @@ python esptool.py -p /dev/tty.SLAB_USBtoUART -b 460800 read_flash 0x290000 0x170
 mkspiffs -b 4096 -p 256 -s 1507328 -u out flash.bin
 ```
 You will get all files in the "out" folder.
+
+Update: In the newer versions (main/dev2), the modern LittleFS is used instead of the deprecated SPIFFS, and the partition layout has changed.
+Starting address of the file system is now 0x320000 and size 0xD0000. 
+For extracting the files from the fs dump, you can use the Python package littlefs-python (`pip install littlefs-python`)
+```
+python esptool.py -p /dev/tty.SLAB_USBtoUART -b 460800 read_flash 0x320000 0xD0000 flash.bin
+littlefs-python unpack --block-size 4096 --fs-size 851968 --image flash.bin out
+```
