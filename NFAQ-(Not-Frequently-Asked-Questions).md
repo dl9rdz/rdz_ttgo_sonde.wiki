@@ -49,5 +49,5 @@ Starting address of the file system is now 0x320000 and size 0xD0000.
 For extracting the files from the fs dump, you can use the Python package littlefs-python (`pip install littlefs-python`)
 ```
 python esptool.py -p /dev/tty.SLAB_USBtoUART -b 460800 read_flash 0x320000 0xD0000 flash.bin
-littlefs-python unpack --block-size 4096 --fs-size 851968 --image flash.bin out
+littlefs-python extract --block-size 4096 --image flash.bin out
 ```
