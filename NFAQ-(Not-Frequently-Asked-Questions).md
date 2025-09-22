@@ -51,4 +51,4 @@ For extracting the files from the fs dump, you can use the Python package little
 python esptool.py -p /dev/tty.SLAB_USBtoUART -b 460800 read_flash 0x320000 0xD0000 flash.bin
 littlefs-python extract --block-size 4096  flash.bin out
 ```
-(`littlefs-python unpack --image flash.bin` in older versions)
+(`littlefs-python unpack --image flash.bin` in older versions of littlefs-python)
