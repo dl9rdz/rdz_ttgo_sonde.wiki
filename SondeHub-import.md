@@ -2,6 +2,7 @@
 
 The configuration in the QRG tab can be automatically modified with information from SondeHub.
 This feature works only if the configuration of static receiver position (in General configuration) or a valid GPS position from the TTGO-internal GPS are available.
+It also requires availble slots in the QRG table (entries with empty launchsite comment).
 
 ## SondeHub frequency import active (sondehub.fiactive)
 0=disabled, 1=active
