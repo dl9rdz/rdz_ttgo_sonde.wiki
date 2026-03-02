@@ -1,3 +1,3 @@
 # Binary installation
 
-You can find detailled installation instructures for binary images at http://rdzsonde.mooo.com
+You can find detailed installation instructions for binary images at http://rdzsonde.org

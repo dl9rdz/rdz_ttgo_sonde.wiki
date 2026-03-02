@@ -8,4 +8,4 @@ Sync interval: How often is data actually written to SD card (approximately). Tr
 
 Naming: 0: for each sonde id a new file is created with the id as file name; 1: each day a new file is created with the date as file name
 
-You can acccess the sd card content at http://rdzsonde/sdfiles.html
+You can acccess the sd card content at http://rdzsonde.local/sdfiles.html

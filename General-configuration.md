@@ -18,12 +18,31 @@ Offers name-to-IP-address lookup, so you can use http://rdzsonde.local/ (assumin
 ## FTP server for ephemeris data (RS92 decoder)
 A RS92 sonde does not transmit fully decoded GPS position, but only raw GPS data that needs to be transformed into position information using ephemeris data downloaded from the internet. Needs a server that supports anonymous FTP download.
 
-## Debug mode (0/1) (``debug``)
-1: On startup, shows some additional informations on screen
-(Currently, in any case lots of debug information is sent on the serial console)
+## Debug / log level (``debug``)
+
+Controls how much is printed on the **serial** console (and, for some values, extra on-screen hints). Log lines use four levels: **errors**, **warnings**, **info**, **debug** (module-tagged).
+
+- **0** — errors only  
+- **1** — errors + warnings  
+- **2** — errors + warnings + info  
+- **3** — everything including debug-level messages  
+
+Add **10** to any of the above to enable **ANSI color** prefixes on the serial log (terminal must support escape codes). Examples: **10** = errors only, with color; **13** = full verbosity with color (i.e. base level + 10).
+
+Some older code paths still treat ``debug == 1`` as “a bit more detail” in isolated places (e.g. QRG parsing); the levels above are the main behaviour via the shared logger.
 
 ## maximum number of QRG entries (``maxsonde``)
 Number of entries in the "QRG" tab. Must be less than 50. Must be larger than 0 as well :-)
 
 ## Receiver fixed latitude/longitude/altitude (rxlat, rxlon, rxalt)
 Static position of the receiver. If the TTGO does not have a GPS receiver (or if the GPS receiver does not have a GPS fix), then this fixed position information is used whenever the TTGO position is needed, such as distance and direction display on the local display, for SondeHub (displaying the receiver location on sondehub.org), for the initial map position of the LiveMap, etc.
+
+## Button 2 / medium press mutes LED or buzzer (``b2mute``)
+
+Duration in **minutes** (integer). **0** disables this behaviour.
+
+While receiving, the firmware usually blinks the configured LED. If **``b2mute``** is not zero, a **medium press** on **button 2** (roughly 1.5–4 s) starts a mute window: **LED blinking is suppressed** for that many minutes, so the LED stays off. 
+A **second** medium press on button 2 **ends** the mute early (before the timer expires).
+
+
+

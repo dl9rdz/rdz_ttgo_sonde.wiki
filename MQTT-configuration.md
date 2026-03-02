@@ -1,6 +1,6 @@
 # MQTT data feed configuration
 
-`rdzTTGOsonde` supports reporting decoded radiosode measurements and receiver telemetry over MQTT as newline-delimited JSON messages. Each of these messages can be parsed into an object - with `json.loads` in python, or `jq` for example. In the samples below, the messages are pretty-printed; on the wire they are a single line.
+`rdzTTGOsonde` supports reporting decoded radiosonde measurements and receiver telemetry over MQTT as newline-delimited JSON messages. Each of these messages can be parsed into an object - with `json.loads` in python, or `jq` for example. In the samples below, the messages are pretty-printed; on the wire they are a single line.
 
 ## MQTT active
 
@@ -8,6 +8,8 @@ This is the main control for enabling MQTT reporting. Prior to `dev20241225` thi
 
 Since commit [56f8fe9aac3ca47c62d234349ff867f3367d04f2](https://github.com/dl9rdz/rdz_ttgo_sonde/commit/56f8fe9aac3ca47c62d234349ff867f3367d04f2)
 this has changed to a bitfield which enables different message topics.
+
+Bit names in source (same numeric values as `mqtt.active` in `config.txt`): `MQTT_SEND_SONDE` (0x01), `MQTT_SEND_UPTIME` (0x02), `MQTT_SEND_PMU` (0x04), `MQTT_SEND_GPS` (0x08), `MQTT_SEND_RFINFO` (0x10), `MQTT_SEND_DEBUG` (0x80).
 
 Note that reported GPS and system time may differ from actual time by up to one second due to internal caching; this is different from the time reported by the radiosonde.
 
@@ -49,13 +51,15 @@ Measurements as reported by the currently tracked radiosonde
 {
     "uptime": 51122.9,
     "user": "radiosonde",
-    "time": 2024-12-26 20:11:41,
+    "time": "2024-12-26 20:11:41",
     "rxlat": 37.744502,
     "rxlon":  -122.223611,
     "SW": "rdzTTGOsonde",
     "VER": "dev20241225"
 }
 ```
+
+The `time` value is a string (ISO-like date and time), as emitted by the firmware (`publishUptime()` in `RX_FSK/src/conn-mqtt.cpp`).
 
 basic information about the device including uptime in seconds, MQTT username, current time, and if configured - the static location.
 

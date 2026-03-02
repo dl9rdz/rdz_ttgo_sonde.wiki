@@ -2,9 +2,9 @@
 
 ### With USB serial connection
 
-* python3 scrpits/ttgoconfig update develXXX.bin  (or masterYYY.bin)
+* python3 scripts/ttgoconfig update develXXX.bin  (or masterYYY.bin)
 
-  Fetches the file https://github.com/dl9rdz/rdz_ttgo_sonde/blob/gh-pages/devel/develXXX.bin?raw=true, which is the same firmware image as on http://rdzsonde.mooo.com/download.html, and flashes it to the TTGO board (depends on the auto detection of the right serial port by esptool)
+  Fetches the file https://github.com/dl9rdz/rdz_ttgo_sonde/blob/gh-pages/devel/develXXX.bin?raw=true, which is the same firmware image as on http://rdzsonde.org/download.html, and flashes it to the TTGO board (depends on the auto detection of the right serial port by esptool)
 
 * python3 scripts/ttgoconfig backup XYZ.bin
 
@@ -12,7 +12,7 @@
 
 * python3 scripts/ttgoconfig restore XYZ.bin
 
-  Flashes the file XYZ.bin to the TTGO board (at offset 0x1000). This works with images created with backup, and also with images downloaded manually from rdzsonde.mooo.com
+  Flashes the file XYZ.bin to the TTGO board (at offset 0x1000). This works with images created with backup, and also with images downloaded manually from rdzsonde.org
 
 ### With WiFi connection to TTGO board
 

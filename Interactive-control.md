@@ -1,6 +1,6 @@
 # Default button commands
 
-_Note: behaviour can be modified in screens.txt_
+_Note: behaviour can be modified in screensX.txt_
 
 Button 1:
 * Single press:
@@ -12,7 +12,7 @@ Button 1:
 * Medium press (about 3 seconds):
   * Switch to spectrum display
 * Long press (>5 seconds):
-  * Switch to WiFi scan mdoe
+  * Switch to WiFi scan mode
 
 Button 2:
 * Single press:

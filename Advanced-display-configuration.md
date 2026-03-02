@@ -1,4 +1,4 @@
-By modified screens.txt (on newer version, use screens1.txt, screens2.txt or screens3.txt) you can change the layout of the display content (if you are using the IDE, you can change the file in RX_FSK/data and use Tools > ESP Sketch Data Upload to update the file on the board; otherwise you can use [http://rdzsonde.local/edit.html?file=screens.txt](http://rdzsonde.local/edit.html?file=screens.txt))
+By modified screensX.txt (X=1,2,3,4,5,...) you can change the layout of the display content. You can either edit the file locally in RX_FSK/data and upload the LittleFS file system onto the board, or you can use [http://rdzsonde.local/edit.html?file=screensX.txt](http://rdzsonde.local/edit.html?file=screensX.txt))
 
 The file contains some self-description, but has a rather complex syntax. Maybe someday I will replace it with something nicer such as a JSON document... but not a priority right now.
 
@@ -54,7 +54,7 @@ This means:
 # Other control statements
 * **fonts=x,y** can be used to change the font (small and large) used in **all subsequent display elements**. See comments in display.txt for currently supported fonts (depending on display)
 * **color=f,b** is ignored for OLED display, and can be used to change foreground and background color for ILI9225 TFT display of all subsequent display elements (6 digit hex colour, FFFFFF is white, 000000 is black, FF0000 is red etc.). As in HTML colours, but without '#'.
-* **scale=ys,xs** is ignored for OLED display. For OLED display, position are defined by line and column (lines 0..7, columns 0..15). On the TFT ILI9225 display, text can be placed arbitrarily in pixel coordinates. For compatibility with screen definitions for the OLED display, by default the TFT display also uses 8 lines and 16 columns. Lines are transformed into pixels by *22, columns into pixels by *13). If you want to directly position text in the TFT display in pixel coordiantes, you can use "scale=1,1". (In this case, your screens.txt will no longer work on OLED displays).
+* **scale=ys,xs** is ignored for OLED display. For OLED display, position are defined by line and column (lines 0..7, columns 0..15). On the TFT ILI9225 display, text can be placed arbitrarily in pixel coordinates. For compatibility with screen definitions for the OLED display, by default the TFT display also uses 8 lines and 16 columns. Lines are transformed into pixels by *22, columns into pixels by *13). If you want to directly position text in the TFT display in pixel coordiantes, you can use "scale=1,1". (In this case, your screensX.txt will no longer work on OLED displays).
 Alternatively, you can use fractional numbers (e.g. line 3.5) to position entries arbitrarily on the OLED display.
 
 # Display elements
@@ -64,4 +64,4 @@ For the TFT display, you can either use fixed size fonts (0,1,2) or proportional
 
 If you use "line,column,-length=something", something will be written right-justified in the box defined by line, column and length.
 
-See screens.txt for details about all possible display elements.
+See screensX.txt for details about all possible display elements.

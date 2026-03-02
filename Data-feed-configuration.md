@@ -4,7 +4,7 @@ rdzTTGOsonde can send data to external devices. Currently supported are AXUDP pa
 
 
 ## KISS TCP parameters (APRSdroid)
-* Set "KISS TNC" to 1 to enable the KISS service on TCP port 14590
+* Set "KISS TNC" to 1 to enable the KISS service on TCP port 14580
 
 In APRSdroid you have to configure
 * Connections: TNC (KISS)

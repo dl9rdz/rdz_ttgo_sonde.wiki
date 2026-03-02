@@ -1,6 +1,6 @@
 # PlatformIO installation
 
-It is now possible to use PlatformIO as development platform instead of the Arduino IDE.  PlatformIO simplifies the management of dependencies. You can use either the command line tools of PlotformIO Core, or PlatformIO IDE as plugin to your favourite IDE.
+It is now possible to use PlatformIO as development platform instead of the Arduino IDE.  PlatformIO simplifies the management of dependencies. You can use either the command line tools of PlatformIO Core, or PlatformIO IDE as plugin to your favourite IDE.
 
 Please refer to https://platformio.org/install for details on PlatformIO installation.
 
@@ -25,13 +25,14 @@ export LANG=de_DE.UTF-8
 Setup environment and compile code (will install all dependencies automatically)
 ```
 . ~/.platformio/penv/bin/activate
-pio run -e ttgo-lora32-v1
+pio run
 ```
 
 Upload code (will also compile code automatically) and file system data to board:
 ```
-pio run -e ttgo-lora32-v1 --target upload
-pio run -e ttgo-lora32-v1 --target uploadfs 
+pio run --target upload
+pio run --target uploadfs 
+pio run --target uploadfonts
 ```
 
 Serial port monitor with debugging data
@@ -39,4 +40,4 @@ Serial port monitor with debugging data
 pio device monitor
 ```
 
-Note: The environment ttgo-lora32-v1 will create a binary image that is compatible with all [[Supported Boards]].
+Note: The environment `ttgo-lora32` (see `platformio.ini` in the repository) builds a binary image compatible with [[Supported boards]].

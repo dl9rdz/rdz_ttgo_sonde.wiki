@@ -1,3 +1,8 @@
+*Note: In current releases, the Arduino IDE platform is no longer maintained.*
+*Use PlatformIO for development (command line or VS Code integration)*
+
+# OLD information (no longer valid)
+
 The following steps allow you to setup the Arduino IDE such that you can compile, modify and upload the code yourself.
 
 # Preparation

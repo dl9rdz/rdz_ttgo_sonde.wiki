@@ -1,4 +1,4 @@
-For landscape orientation / large ILI9241 display
+For landscape orientation / large ILI9341 display
 
 Screen 01: ScanTFT-D:
 
