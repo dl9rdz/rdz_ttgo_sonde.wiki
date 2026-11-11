@@ -17,6 +17,7 @@
   * [[Sondeseeker configuration]]
   * [[SondeHub settings]]
   * [[SondeHub import]]
+  * [[SDcard configuration]]
   * [[Hardware configuration]]
 * [[Web access control]]
 * [[Interactive control]]

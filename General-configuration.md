@@ -18,6 +18,16 @@ Offers name-to-IP-address lookup, so you can use http://rdzsonde.local/ (assumin
 ## FTP server for ephemeris data (RS92 decoder)
 A RS92 sonde does not transmit fully decoded GPS position, but only raw GPS data that needs to be transformed into position information using ephemeris data downloaded from the internet. Needs a server that supports anonymous FTP download.
 
+The value is `host/path`, where the path may contain date placeholders:
+
+* `$Y`: 4-digit year
+* `$D`: 3-digit day of year
+* `$y`: 2-digit year
+
+Default: `gssc.esa.int/cddis/gnss/data/daily/$Y/$D/brdc$D0.$yn.gz`
+
+If a saved value contains no `$` placeholder, it is replaced by that default at startup.
+
 ## Debug / log level (``debug``)
 
 Controls how much is printed on the **serial** console (and, for some values, extra on-screen hints). Log lines use four levels: **errors**, **warnings**, **info**, **debug** (module-tagged).

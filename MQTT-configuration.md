@@ -2,14 +2,14 @@
 
 `rdzTTGOsonde` supports reporting decoded radiosonde measurements and receiver telemetry over MQTT as newline-delimited JSON messages. Each of these messages can be parsed into an object - with `json.loads` in python, or `jq` for example. In the samples below, the messages are pretty-printed; on the wire they are a single line.
 
-## MQTT active
+## MQTT message selection bitfield: 1=Sondes, 2=Uptime, 4=PMU, 8=GPS, 16=Scanner/Spectrum Peak, 128=Debug. 0 to disable MQTT (needs reboot)
 
 This is the main control for enabling MQTT reporting. Prior to `dev20241225` this was a binary switch: if set to a non-zero value, MQTT was enabled. Note that many MQTT reporting issues can be traced to ACLs on the broker; if the main screen reports that MQTT is connected but no messages seem to be published, there is almost certainly an ACL blocking the message.
 
 Since commit [56f8fe9aac3ca47c62d234349ff867f3367d04f2](https://github.com/dl9rdz/rdz_ttgo_sonde/commit/56f8fe9aac3ca47c62d234349ff867f3367d04f2)
 this has changed to a bitfield which enables different message topics.
 
-Bit names in source (same numeric values as `mqtt.active` in `config.txt`): `MQTT_SEND_SONDE` (0x01), `MQTT_SEND_UPTIME` (0x02), `MQTT_SEND_PMU` (0x04), `MQTT_SEND_GPS` (0x08), `MQTT_SEND_RFINFO` (0x10), `MQTT_SEND_DEBUG` (0x80).
+Bit values match the Config label above: 1=Sondes (`packet`), 2=Uptime, 4=PMU, 8=GPS, 16=Scanner/Spectrum Peak (`qrg` / `spectrum`), 128=Debug. Set the field to 0 to disable MQTT (needs reboot).
 
 Note that reported GPS and system time may differ from actual time by up to one second due to internal caching; this is different from the time reported by the radiosonde.
 
@@ -32,7 +32,7 @@ Note that reported GPS and system time may differ from actual time by up to one 
     "time": 1732490972,
     "sats": 12,
     "freq": 404.00,
-    "rssi": 217,
+    "rssi": -108.5,
     "afc": 4333,
     "launchKT": 0,
     "burstKT": 0,
@@ -40,11 +40,12 @@ Note that reported GPS and system time may differ from actual time by up to one 
     "crefKT": 0,
     "launchsite": "Oakland",
     "res": 0,
-    "batt": 2.9
+    "batt": 2.9,
+    "user": "radiosonde"
 }
 ```
 
-Measurements as reported by the currently tracked radiosonde
+Measurements as reported by the currently tracked radiosonde. `rssi` is published in dBm (raw SX1278 reading multiplied by -0.5). When the decoder provides them, optional `temp`, `humidity`, and `pressure` fields are included. The trailing `user` field is the configured MQTT username.
 
 #### 0x02: uptime
 ```
@@ -59,9 +60,9 @@ Measurements as reported by the currently tracked radiosonde
 }
 ```
 
-The `time` value is a string (ISO-like date and time), as emitted by the firmware (`publishUptime()` in `RX_FSK/src/conn-mqtt.cpp`).
+The `time` value is a string (ISO-like date and time).
 
-basic information about the device including uptime in seconds, MQTT username, current time, and if configured - the static location.
+Basic information about the device including uptime in seconds, MQTT username, current time, and if configured - the static location.
 
 #### 0x04: pmu
 ```
@@ -70,11 +71,14 @@ basic information about the device including uptime in seconds, MQTT username, c
     "V_Batt": 4.184,
     "I_Vbus": 417.0,
     "V_Vbus": 5.046,
-    "T_sys": 55.3
+    "T_sys": 55.3,
+    "user": "radiosonde"
 }
 ```
 
 Power management unit information. PMU temperature (C), and current (mA) and voltage (volts) of the battery and USB rails. Positive current indicates battery charging, negative current indicates discharging.
+
+Boards without a PMU publish a shorter payload with only battery voltage from the ADC path, for example `{"V_Batt": 4.184, "user": "radiosonde"}`.
 
 #### 0x08: gps
 
@@ -88,7 +92,8 @@ Power management unit information. PMU temperature (C), and current (mA) and vol
     "alt": 6,
     "course":0,
     "speed":0.0,
-    "sat": 10
+    "sat": 10,
+    "user": "radiosonde"
 }
 ```
 
@@ -143,6 +148,6 @@ Password for the MQTT connection.
 
 Topic prefix, used to establish some structure on the messages. The default is `rdz_sonde_server/` but you could use any other meaningful string, such as `sonde/sea/`, `sonde/sfo/` and `sonde/lax/` if you had three receiver in the Seattle, San Francisco, and Los Angeles areas.
 
-## MQTT Report Interval
+## MQTT reporting interval (ms)
 
 Number of milliseconds at which to publish uptime, gps, and pmu metrics. Default value is 60000 (60s, 1 minute). Increase or decrease as you see fit.

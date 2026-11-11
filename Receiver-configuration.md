@@ -4,11 +4,22 @@
 
 During reception of a RS41, tentatively also on M10/M20, the RX chip will automatically determine the frequency error, which will be shown on the display.  For other sonde types, some value will be shown as well, but it might be less accurate, as only RS41 uses the chip's AFC feature directly.  So if possible, use a RS41 for calibration.
 
-If your display shows a significant display error (in particular if you see a similar error for multiple sondes), the local oscillator frequency is wrong.  In this case you can enter in the config tab under "RX frequency offset (freqofs)" a correction value (in Hz).  For example, if your reception display shows "-2.5k", you should enter "-2500" as frequency offset.
+If your display shows a significant frequency error (in particular if you see a similar error for multiple sondes), the local oscillator frequency is wrong.  In this case you can enter in the config tab under RX frequency offset (Hz) a correction value (in Hz).  For example, if your reception display shows "-2.5k", you should enter "-2500" as frequency offset.
 
 ## Bandwidth
 
-You can also use the Config tab to adjust the receiver bandpass filter. There are two values: "RX AGC bandwidth (rs41.agcbw)" und "RX RX bandwidth (rs41.rxbw)". Both entries are values in Hz.
+You can also use the Config tab to adjust the receiver bandpass filter. For RS41 there are two values: RS41 AGC bandwidth and RS41 RX bandwidth. Both entries are values in Hz.
+
+The same AGC / RX pair is available for other sonde families:
+
+* DFM AGC bandwidth / DFM RX bandwidth
+* M10/M20 AGC bandwidth / M10/M20 RX bandwidth
+* MP3H AGC bandwidth / MP3H RX bandwidth
+
+RS92 is slightly different:
+
+* RS92 RX (and AGC) bandwidth: one value used for both RX and AGC bandwidth
+* RS92 2D fix default altitude: assumed altitude in metres when only a 2D fix is available (default 480)
 
 To understand how this works you need to understand the basic functionality of the RX chip (SX127x):
 - As long as no signal is received, the value of AGCBW is used. As soon as a preamble is detected, the input gain is automatically adjusted, the frequency error is measured (this is the value shown above as frequency offset), and the frequency is corrected automatically.

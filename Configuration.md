@@ -17,5 +17,6 @@ Connect to the web interface of your rdzTTGOsonde ([http://192.168.4.1](http://1
 * [[Sondeseeker configuration]]
 * [[SondeHub settings]]
 * [[SondeHub import]]
+* [[SDcard configuration]]
 * [[Hardware configuration]] _How to adjust configuration to specifics of your hardware_
 * [[Web access control]] _Optional password protection the web UI_
