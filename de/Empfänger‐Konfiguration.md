@@ -2,21 +2,32 @@
 
 ## Kalibrierung
 
-In der Registerkarte Config können Sie "Show AFC value (showafc)" auf 1 setzen. Während des Empfangs einer RS41- oder DFM-Sonde ermittelt der RX-Chip automatisch den Frequenzfehler, der auf dem Display angezeigt wird.
+Beim Empfang einer RS41 (versuchshalber auch M10/M20) ermittelt der RX-Chip automatisch den Frequenzfehler; er wird auf dem Display angezeigt. Bei anderen Sondentypen wird ebenfalls ein Wert gezeigt, der aber ungenauer sein kann, weil nur RS41 die AFC-Funktion des Chips direkt nutzt. Zur Kalibrierung möglichst eine RS41 verwenden.
 
-Wenn Ihr Display einen signifikanten Anzeigefehler anzeigt (insbesondere, wenn Sie einen ähnlichen Fehler für mehrere Sonden sehen), ist die Frequenz des lokalen Oszillators falsch. In diesem Fall können Sie in der Registerkarte Config unter "RX Frequency Offset (Freqofs)" einen Korrekturwert (in Hz) eingeben. Wenn Ihre Empfangsanzeige beispielsweise "-2,5k" anzeigt, sollten Sie "-2500" als Frequenzversatz eingeben.
+Zeigt das Display einen deutlichen Frequenzfehler (besonders wenn mehrere Sonden ähnlich abweichen), stimmt der lokale Oszillator nicht. Dann unter RX frequency offset (Hz) einen Korrekturwert in Hz eintragen. Beispiel: Anzeige „-2.5k“ → „-2500“ als Offset.
 
-Bandbreite
+## Bandbreite
 
-Sie können auch die Registerkarte Config verwenden, um den Empfänger-Bandpassfilter anzupassen. Es gibt zwei Werte: "RX AGC-Bandbreite (rs41.agcbw)" und "RX RX-Bandbreite (rs41.rxbw)". Beide Angaben sind Werte in Hz.
+Im Reiter Config lässt sich der Empfangs-Bandpassfilter einstellen. Für RS41 gibt es zwei Werte: RS41 AGC bandwidth und RS41 RX bandwidth (beide in Hz).
 
-Um zu verstehen, wie dies funktioniert, müssen Sie die Grundfunktionen des RX-Chips (SX127x) verstehen:
-- Solange kein Signal empfangen wird, wird der Wert von AGCBW verwendet. Sobald eine Präambel erkannt wird, wird die Eingangsverstärkung automatisch angepasst, der Frequenzfehler gemessen (dies ist der oben als Frequenzversatz angegebene Wert) und die Frequenz wird automatisch korrigiert.
-- Beim Empfang des folgenden Datenpakets wird die Bandbreite auf den RXBW-Wert gesetzt.
-Dies bedeutet, dass RXBW so eingestellt werden sollte, dass es mit der Bandbreite des HF-Signals der Sonde übereinstimmt. AGCBW sollte auf RXBW plus dem maximalen Frequenzfehler eingestellt werden, für den ein Signal noch decodiert werden soll. (SX127x-Dokumentation: "Die Summe aus Frequenzoffset und 20-dB-Signalbandbreite muss niedriger sein als die Bandbreite des Basisbandfilters")
+Dasselbe AGC-/RX-Paar gibt es für weitere Sondenfamilien:
 
-Es ist wichtig zu wissen, dass nur einige diskrete Werte (in Hz) unterstützt werden. Zu niedrige (<2600) oder zu große (> 250000) Werte werden einfach ignoriert (Fehlermeldung nur bei serieller Konsole). Alle anderen Werte werden auf den nächsten unterstützten Wert aufgerundet: 2600, 3100, 3900, 5200, 6300, 7800, 10400, 12500, 15600, 20800, 25000, usw.
+* DFM AGC bandwidth / DFM RX bandwidth
+* M10/M20 AGC bandwidth / M10/M20 RX bandwidth
+* MP3H AGC bandwidth / MP3H RX bandwidth
 
-Die Standardwerte waren früher AGCBW 25000, RXBW 12500. Durch Verringern der Bandbreite können Sie die Empfindlichkeit erhöhen (ungefähr die Hälfte der Bandbreite ist 3 dB empfindlicher). Änderungen in der Registerkarte Config werden erst nach einer Frequenzänderung aktiviert.
+RS92 unterscheidet sich etwas:
 
-Beachten Sie, dass die automatische Frequenzmessung und -korrektur nur für RS41 und DFM06 / 09 aktiviert ist. Für diese Sonden ist der Chip gegenüber Frequenzversätzen ziemlich tolerant. RS92 und M10 unterscheiden sich jedoch (sie haben keine Präambel, die direkt von SX1278 unterstützt wird). Eine manuelle Frequenzversatzkorrektur (gemessen mit RS41) ist für eine gute Empfindlichkeit dieser Signale unerlässlich.
+* RS92 RX (and AGC) bandwidth: ein Wert für RX- und AGC-Bandbreite
+* RS92 2D fix default altitude: angenommene Höhe in Metern bei nur 2D-Fix (Standard 480)
+
+Grundprinzip des RX-Chips (SX127x):
+- Solange kein Signal empfangen wird, gilt AGCBW. Nach Präambel-Erkennung wird die Verstärkung angepasst, der Frequenzfehler gemessen (angezeigter Offset) und die Frequenz korrigiert.
+- Während des folgenden Datenpakets gilt RXBW.
+RXBW sollte zur HF-Bandbreite der Sonde passen. AGCBW sollte RXBW plus dem maximalen Frequenzfehler sein, für den noch decodiert werden soll. (SX127x: „The sum of the frequency offset and the 20 dB signal bandwidth must be lower than the base band filter bandwidth“)
+
+Nur bestimmte diskrete Werte (Hz) werden unterstützt. Zu niedrige (&lt;2600) oder zu große (&gt;250000) Werte werden ignoriert (Meldung nur auf der seriellen Konsole). Andere Werte werden auf den nächsten unterstützten Wert **aufgerundet**: 2600, 3100, 3900, 5200, 6300, 7800, 10400, 12500, 15600, 20800, 25000 usw.
+
+Frühere Defaults: AGCBW 25000, RXBW 12500. Kleinere Bandbreite erhöht die Empfindlichkeit (etwa halbierte Bandbreite ≈ 3 dB). Änderungen im Config-Reiter werden erst nach einem Frequenzwechsel aktiv.
+
+Die automatische Frequenzmessung und -korrektur funktioniert gut vor allem bei RS41. RS92 und M10 haben keine vom SX1278 direkt unterstützte Präambel; dort ist eine manuelle Offset-Korrektur (mit RS41 gemessen) für gute Empfindlichkeit wichtig.
